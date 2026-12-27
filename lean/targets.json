@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-141445-CAC4-NguyenGreedyQuarticPrimePermutation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "946ed47a12a0f0fdc8d6928d67a13d94b3243536858177fb90930e44875d57d3",
+      "source": {
+        "revision": "0e8addb2c524f8753642cb8743004f6535b48009",
+        "path": "README.md",
+        "sha256": "f60d6b60f246ba6d359d4debbf307dc64746774170e736b4a6f458339c069e42",
+        "authors": [
+          "Hoang Nguyen"
+        ],
+        "locator": "OEIS A396066, revision eight, lines five through eight, the rule and the permutation conjecture in the last comment. Line forty-two gives the offset.",
+        "prior_credit": "Hoang Nguyen posed this permutation conjecture in OEIS A396066 in May 2026."
+      },
+      "reading": {
+        "en": {
+          "statement": "Start with $a(1)=1$. At each step $n\\ge1$, take $a(n+1)$ to be the least positive integer $k$ not among $a(1),\\ldots,a(n)$ for which $k^4+a(n)^4$ is prime. Stop if there is no such $k$.\n\nDoes this procedure continue forever and take every positive integer exactly once?",
+          "title": "Does the greedy sequence with prime sums of fourth powers visit every positive integer?",
+          "value": "The rule can return to smaller values. The question asks whether it can both continue indefinitely and reach every value it skips."
+        },
+        "zh": {
+          "statement": "令 $a(1)=1$。对每个 $n\\ge1$，在 $a(1),\\ldots,a(n)$ 中尚未出现的正整数里，取使 $k^4+a(n)^4$ 为素数的最小整数 $k$ 作为 $a(n+1)$。若找不到这样的 $k$，就停止。\n\n这个过程能否一直继续，并且使每个正整数恰好出现一次？",
+          "title": "相邻四次幂之和为素数的贪心数列能否取遍正整数？",
+          "value": "这一规则允许数列回到较小的数。问题在于每一步是否都能继续，以及跳过的每个数是否最终都会出现。"
+        }
+      }
+    }
+  }
 }
