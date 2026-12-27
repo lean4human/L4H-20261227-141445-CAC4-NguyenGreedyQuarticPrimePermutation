@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The unconstrained value at index zero is never read by the transition.",
+      "clause": "start",
+      "conclusion": "Every witnessing function must begin at the specified one-based initial value.",
+      "definitions": "The seed clause equates the first value with the positive integer one.",
+      "dependencies": "This clause needs only natural-number equality and the exact first index.",
+      "hypotheses": "No primality or least choice condition is imposed on a predecessor of the seed.",
+      "nonvacuity": "The actual printed prefix starts at one and admits a second term.",
+      "quantifiers": "The value is fixed at positive index one, before quantifying the continuation.",
+      "scope_and_credit": "The starting value is stated in the original definition on line five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality admits one by itself, while the seed excludes one from later choices.",
+      "clause": "positive",
+      "conclusion": "Zero is excluded from the range of minimum candidates at every step.",
+      "definitions": "A candidate lies in the positive part of the natural-number domain.",
+      "dependencies": "The comparison uses ordinary natural order, independently of the prime definition.",
+      "hypotheses": "Primality and prior nonmembership are imposed separately on that positive value.",
+      "nonvacuity": "Two is positive and passes the other eligibility conditions at the first step.",
+      "quantifiers": "The candidate predicate applies to each natural value considered at a positive step.",
+      "scope_and_credit": "The word positive in the original minimum rule is represented in the candidate predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index one is included and index zero and future indices are excluded.",
+      "clause": "unused",
+      "conclusion": "An eligible value cannot repeat any already used value, including the predecessor.",
+      "definitions": "The definition tests candidate inequality against the value at each such index.",
+      "dependencies": "The condition only reads the finite already determined initial interval.",
+      "hypotheses": "This nonmembership condition is conjoined with positivity and primality.",
+      "nonvacuity": "Two passes this test after the single already used value one.",
+      "quantifiers": "Every previously visited positive index through the current index is checked.",
+      "scope_and_credit": "The source phrase about integers not already in the sequence refers to preceding values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first step the two fourth powers sum to seventeen for the candidate two.",
+      "clause": "prime",
+      "conclusion": "The selected successor has a prime quartic sum with the immediately preceding term.",
+      "definitions": "Nat.Prime applies to the sum of their two fourth powers in natural arithmetic.",
+      "dependencies": "The predicate relies on the standard mathematical definition of primality.",
+      "hypotheses": "Positive candidates and the earlier unused condition are imposed by separate conjuncts.",
+      "nonvacuity": "Both the published examples and independent evaluation witness valid prime sums.",
+      "quantifiers": "Each candidate at a positive step is checked together with the current value.",
+      "scope_and_credit": "The two adjacent terms and fourth exponent match the original line five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first step the following function value is tested as the candidate two.",
+      "clause": "chosen",
+      "conclusion": "A step with no eligible candidate cannot satisfy the existential target.",
+      "definitions": "The first conjunct of the transition feeds that value into the candidate predicate.",
+      "dependencies": "This uses the candidate definition and adds no hypothesis of existence.",
+      "hypotheses": "The candidate must satisfy all three eligibility tests at the current step.",
+      "nonvacuity": "The computed prefix verifies that the required eligibility is meaningful at early steps.",
+      "quantifiers": "Each positive step must supply an actual successor from the same witnessing function.",
+      "scope_and_credit": "The original question asks about the minimum search itself, including continuation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Larger possible candidates do not affect the minimum, and equal values need no tie rule.",
+      "clause": "least",
+      "conclusion": "The actual chosen value is at most every eligible alternative.",
+      "definitions": "The minimum clause is an order inequality, with membership handled in the other conjunct.",
+      "dependencies": "The conclusion uses only the natural ordering and the exact candidate predicate.",
+      "hypotheses": "The implication restricts the test to unused positive candidates with prime sums.",
+      "nonvacuity": "At the first step one is used and two is prime with the seed, so it is least.",
+      "quantifiers": "Every natural candidate satisfying eligibility is compared with the chosen next term.",
+      "scope_and_credit": "The universal comparison encodes smallest in the original line five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is outside the transition and coverage conditions and adds no restriction.",
+      "clause": "exists",
+      "conclusion": "The target asserts existence of the sequence satisfying all three conditions.",
+      "definitions": "Its restriction to positive indices is the candidate infinite sequence.",
+      "dependencies": "This clause uses no axiom that next terms already exist.",
+      "hypotheses": "The seed, every valid transition and exact coverage must hold for the same function.",
+      "nonvacuity": "A witness cannot be obtained just by producing finitely many isolated compatible steps.",
+      "quantifiers": "A single function over the naturals must witness the full conjunction globally.",
+      "scope_and_credit": "The encoding expresses the infinite sequence posed in the conjecture on line eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first transition is included and there is no terminal index bound.",
+      "clause": "infinite",
+      "conclusion": "A witness must have a defined least successor at every positive index.",
+      "definitions": "The quantified condition is exactly the chosen-and-least transition predicate.",
+      "dependencies": "Every instance depends on the shared seed and candidate rule.",
+      "hypotheses": "There is no premise presupposing an infinite run or a successful candidate search.",
+      "nonvacuity": "The printed and attached prefixes provide initial examples of the same condition.",
+      "quantifiers": "Every index in the positive natural numbers has a required next step.",
+      "scope_and_credit": "This expresses the implicit requirement of never stopping in the source permutation conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is outside the required range, consistent with the seed and candidate positivity.",
+      "clause": "covers",
+      "conclusion": "Every positive integer is visited exactly once by the witnessing run.",
+      "definitions": "The unique-existence clause combines occurrence with uniqueness on the positive indices.",
+      "dependencies": "Coverage is an additional conclusion and does not follow from the finite prefix.",
+      "hypotheses": "The tested value is positive and a valid preimage must have a positive index.",
+      "nonvacuity": "The seed represents one and all later defined values are forced unused by the rule.",
+      "quantifiers": "Every positive natural value has one and only one positive preimage index.",
+      "scope_and_credit": "The original permutation conjecture and the source offset support the positive domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "09ebe280d527582ebd8a6a13540a7dbb478249e0d91526d3060869c5bcb6c19f",
+  "repository": "lean4human/L4H-20261227-141445-CAC4-NguyenGreedyQuarticPrimePermutation",
+  "reviewer_operation": "site-review-Df9HKmExdaqNENAbwnwDPTRjUlHBPEzgotFKpLejwf0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seed and the candidate membership and minimum clauses cover the entire one-based recursion. A single existential witness must satisfy those conditions at every positive index and the unique preimage clause for every positive value. These two parts give the complete permutation conjecture in the fixed edition. The original OEIS proposer and the positive offset are preserved.",
+  "source_digest": "f60d6b60f246ba6d359d4debbf307dc64746774170e736b4a6f458339c069e42",
+  "target_id": "proposition"
+}

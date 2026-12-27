@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "946ed47a12a0f0fdc8d6928d67a13d94b3243536858177fb90930e44875d57d3",
-      "source": {
-        "revision": "0e8addb2c524f8753642cb8743004f6535b48009",
-        "path": "README.md",
-        "sha256": "f60d6b60f246ba6d359d4debbf307dc64746774170e736b4a6f458339c069e42",
-        "authors": [
-          "Hoang Nguyen"
-        ],
-        "locator": "OEIS A396066, revision eight, lines five through eight, the rule and the permutation conjecture in the last comment. Line forty-two gives the offset.",
-        "prior_credit": "Hoang Nguyen posed this permutation conjecture in OEIS A396066 in May 2026."
-      },
       "reading": {
         "en": {
           "statement": "Start with $a(1)=1$. At each step $n\\ge1$, take $a(n+1)$ to be the least positive integer $k$ not among $a(1),\\ldots,a(n)$ for which $k^4+a(n)^4$ is prime. Stop if there is no such $k$.\n\nDoes this procedure continue forever and take every positive integer exactly once?",
@@ -35,7 +23,43 @@
           "title": "相邻四次幂之和为素数的贪心数列能否取遍正整数？",
           "value": "这一规则允许数列回到较小的数。问题在于每一步是否都能继续，以及跳过的每个数是否最终都会出现。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The zeroth value is ignored. One has already appeared at the first step. The transition must be possible at every positive index.",
+        "correspondence": {
+          "conclusion": "There is an infinite sequence with the stated rule and every positive integer occurs at exactly one positive index.",
+          "correspondence": "Index each step by the preceding term. The exclusion tests all indices from one through that index inclusive. The selected value must be eligible, so the transition fails when no candidate exists. Both the initial index and the permitted values start at one.",
+          "definitions": "The function is indexed by natural numbers and read at positive indices. Each candidate is a natural number required to be positive. Prime means a natural prime.",
+          "hypotheses": "The first term is one. Each selected candidate must be unused, yield a prime sum of fourth powers with the current term and be no larger than any candidate passing both tests.",
+          "reviewer": "site-review-Df9HKmExdaqNENAbwnwDPTRjUlHBPEzgotFKpLejwf0",
+          "scope": "The zeroth value is ignored. One has already appeared at the first step. The transition must be possible at every positive index.",
+          "source_statement": "Start with $a(1)=1$. At each step $n\\ge1$, take $a(n+1)$ to be the least positive integer $k$ not among $a(1),\\ldots,a(n)$ for which $k^4+a(n)^4$ is prime. Stop if there is no such $k$.\n\nDoes this procedure continue forever and take every positive integer exactly once?"
+        },
+        "dependencies": "Natural numbers, powers, primality, finite lists and order.",
+        "domains": "The function is indexed by natural numbers and read at positive indices. Each candidate is a natural number required to be positive. Prime means a natural prime.",
+        "evidence": {
+          "audit_sha256": "7e29a122b201a716d11157c6554f18be925a053efb3020dcecf87c7039a81bbb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "09ebe280d527582ebd8a6a13540a7dbb478249e0d91526d3060869c5bcb6c19f"
+        },
+        "nonvacuity": "The first unused positive integer is two, and its fourth power plus one is the prime seventeen. The candidate check is therefore nonempty at the first step. The reported finite computation does not assume any subsequent unbounded extension.",
+        "preparer": "site-publication-0e8addb2c524f8753642cb8743004f6535b48009",
+        "reviewer": "site-review-Df9HKmExdaqNENAbwnwDPTRjUlHBPEzgotFKpLejwf0",
+        "source_sha256": "f60d6b60f246ba6d359d4debbf307dc64746774170e736b4a6f458339c069e42",
+        "target_digest": "946ed47a12a0f0fdc8d6928d67a13d94b3243536858177fb90930e44875d57d3"
+      },
+      "source": {
+        "authors": [
+          "Hoang Nguyen"
+        ],
+        "locator": "OEIS A396066, revision eight, lines five through eight, the rule and the permutation conjecture in the last comment. Line forty-two gives the offset.",
+        "path": "README.md",
+        "prior_credit": "Hoang Nguyen posed this permutation conjecture in OEIS A396066 in May 2026.",
+        "revision": "0e8addb2c524f8753642cb8743004f6535b48009",
+        "sha256": "f60d6b60f246ba6d359d4debbf307dc64746774170e736b4a6f458339c069e42"
+      },
+      "state": "ready",
+      "target_digest": "946ed47a12a0f0fdc8d6928d67a13d94b3243536858177fb90930e44875d57d3"
     }
   }
 }
